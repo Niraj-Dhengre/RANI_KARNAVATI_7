@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Placement System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <h1>🎓 Campus Placement</h1>
+            <div class="nav-buttons">
+                <button class="btn-secondary" onclick="location.href='student/login.html'">Student Login</button>
+                <button class="btn-primary" onclick="location.href='company/login.html'">Company Login</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <div class="container">
+            <h1>Welcome to Campus Placement System</h1>
+            <p>Connecting Students with Top Companies</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="stats" id="stats">
+            <div class="stat-card">
+                <h2 id="totalCompanies">0</h2>
+                <p>Companies Registered</p>
+            </div>
+            <div class="stat-card">
+                <h2 id="totalStudents">0</h2>
+                <p>Students Registered</p>
+            </div>
+            <div class="stat-card">
+                <h2 id="totalPlaced">0</h2>
+                <p>Students Placed</p>
+            </div>
+            <div class="stat-card">
+                <h2 id="activeDrives">0</h2>
+                <p>Active Drives</p>
+            </div>
+        </div>
+
+        <div class="about">
+            <h2>About Our Platform</h2>
+            <p>
+                Our Campus Placement System streamlines the recruitment process by automatically 
+                evaluating student eligibility based on company-defined criteria. Students can 
+                view placement drives, check their eligibility with detailed explanations, and 
+                apply only where they meet the requirements.
+            </p>
+            <p>
+                Companies can define specific eligibility rules including CGPA, branch, year, 
+                backlogs, and required skills. The system automatically filters and shows only 
+                eligible students, making the recruitment process faster and more efficient.
+            </p>
+            <p>
+                <strong>Key Features:</strong>
+            </p>
+            <p>
+                ✅ Automatic eligibility checking with clear explanations<br>
+                ✅ Students can only apply where they're eligible<br>
+                ✅ Companies see only qualified candidates<br>
+                ✅ Transparent rejection reasons for students<br>
+                ✅ Real-time application tracking
+            </p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Load statistics
+        async function loadStats() {
+            try {
+                const stats = await apiCall('/stats');
+                document.getElementById('totalCompanies').textContent = stats.total_companies;
+                document.getElementById('totalStudents').textContent = stats.total_students;
+                document.getElementById('totalPlaced').textContent = stats.total_placed;
+                document.getElementById('activeDrives').textContent = stats.active_drives;
+            } catch (error) {
+                console.error('Error loading stats:', error);
+            }
+        }
+        
+        loadStats();
+    </script>
+</body>
+</html>
